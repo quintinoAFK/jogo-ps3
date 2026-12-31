@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker run --rm -v "$PWD:/src" flipacholas/ps3devextra:latest make
+      - run: docker run --rm -v "$PWD:/src"       - run: docker run --rm -v "$PWD:/src" -w /src flipacholas/ps3devextra:latest make flipacholas/ps3devextra:latest make
       - uses: actions/upload-artifact@v4
         with:
           name: jogo
