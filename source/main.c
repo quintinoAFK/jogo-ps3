@@ -43,7 +43,7 @@ int main(void) {
     int i, x, y;
 
     void *host = memalign(1024*1024, HOST_SIZE);
-    rsxInit(&ctx, CB_SIZE, HOST_SIZE, host);
+        ctx = rsxInit(CB_SIZE, HOST_SIZE, host);
 
     videoGetState(0, 0, &estado);
     videoGetResolution(estado.displayMode.resolution, &res);
