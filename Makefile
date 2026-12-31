@@ -1,8 +1,10 @@
 include $(PSL1GHT)/ppu_rules
 
-FLAGS = -O2 -Wall -mcpu=cell $(MACHDEP) -I$(PSL1GHT)/ppu/include
-LIBS = -L$(PSL1GHT)/ppu/lib -lio -lsysutil -lrt -llv2
+.RECIPEPREFIX = >
+.DEFAULT_GOAL := jogo.self
 
-all: jogo.self
+jogo.elf: main.o
+> $(CC) main.o $(MACHDEP) -L$(LIBPSL1GHT_LIB) -lrt -llv2 -o $@
 
-jogo.elf: source/main.c ; $(CC) $(FLAGS) $< $(LIBS) -o $@
+main.o: source/main.c
+> $(CC) -O2 -Wall $(MACHDEP) -I$(LIBPSL1GHT_INC) -c $< -o $@
